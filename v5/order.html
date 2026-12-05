@@ -36,7 +36,11 @@
         <dt>결제</dt><dd>온라인 결제는 준비 중입니다. 결제 방법은 연락드릴 때 안내드립니다.</dd>
       </dl>
     </div>
-    <form id="orderForm" class="form" novalidate>
+    <form id="orderForm" class="form" novalidate method="POST" action="https://formsubmit.co/studioappledesign@gmail.com" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="[스튜디오 애플] 새 주문서">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://studioappledesign-dot.github.io/studio-apple/order.html?sent=1">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <p class="f-sec">01 — 연락처</p>
       <div class="row2">
         <label>이름 / 브랜드명 *<input name="name" required></label>
@@ -81,9 +85,9 @@
       <div class="f-field">
         <span class="f-lab">상품 사진 · 참고 이미지 첨부 *</span>
         <label class="drop" id="drop">
-          <input type="file" name="files" id="fileIn" multiple accept="image/*,.pdf,.zip">
+          <input type="file" name="attachment" id="fileIn" multiple accept="image/*,.pdf,.zip">
           <b>파일을 끌어다 놓거나 눌러서 선택해 주세요</b>
-          <span>상품 사진, 참고 사진 · 최대 10개, 파일당 20MB까지</span>
+          <span>상품 사진, 참고 사진 · 합계 10MB까지 (더 크면 아래 링크 칸에 적어주세요)</span>
         </label>
         <ul class="files" id="fileList"></ul>
       </div>
@@ -145,7 +149,8 @@ function drawFiles(){fl.innerHTML='';files.forEach((f,i)=>{const li=document.cre
  if(f.type.startsWith('image/')){const im=document.createElement('img');im.src=URL.createObjectURL(f);li.appendChild(im);}else{const b=document.createElement('i');b.textContent=f.name.split('.').pop().toUpperCase();li.appendChild(b);}
  const n=document.createElement('span');n.textContent=f.name;li.appendChild(n);
  const x=document.createElement('button');x.type='button';x.textContent='×';x.onclick=()=>{files.splice(i,1);drawFiles()};li.appendChild(x);fl.appendChild(li);});}
-function addFiles(list){for(const f of list){if(files.length>=10)break;if(f.size>20*1024*1024)continue;files.push(f);}drawFiles();}
+function addFiles(list){let tot=files.reduce((a,f)=>a+f.size,0);for(const f of list){if(tot+f.size>10*1024*1024){alertMsg('첨부는 합계 10MB까지 가능합니다. 큰 파일은 링크 칸에 적어주세요.');continue;}files.push(f);tot+=f.size;}drawFiles();}
+function alertMsg(t){const m=document.getElementById('formMsg');m.hidden=false;m.className='form-msg err';m.textContent=t;}
 if(fi){fi.addEventListener('change',()=>{addFiles(fi.files);fi.value=''});
  ['dragenter','dragover'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.add('on')}));
  ['dragleave','drop'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.remove('on')}));
@@ -156,13 +161,15 @@ if(of){
   const p=new URLSearchParams(location.search).get('plan'),sel=of.querySelector('select[name=plan]');
   if(p&&sel&&[...sel.options].some(o=>o.value===p))sel.value=p;
   of.addEventListener('submit',e=>{
-    e.preventDefault();
     const msg=document.getElementById('formMsg');
-    if(!of.checkValidity()||(fi&&!files.length&&!of.photos.value.trim())){msg.hidden=false;msg.textContent='* 표시 항목, 사진(파일이나 링크), 동의 체크를 확인해주세요.';msg.className='form-msg err';return;}
-    msg.hidden=false;msg.className='form-msg ok';
-    msg.textContent='주문서가 접수되었습니다. 확인 후 연락드리겠습니다. (미리보기: 아직 실제 전송은 연결 전입니다)';
-    of.reset();files=[];fl&&drawFiles();pe&&(pe.hidden=true);
+    if(!of.checkValidity()||(fi&&!files.length&&!of.photos.value.trim())){e.preventDefault();msg.hidden=false;msg.textContent='* 표시 항목, 사진(파일이나 링크), 동의 체크를 확인해주세요.';msg.className='form-msg err';return;}
+    if(fi){const dt=new DataTransfer();files.forEach(f=>dt.items.add(f));fi.files=dt.files;}
+    const use=[...of.querySelectorAll('input[name=use]:checked')].map(x=>x.value).join(', ');
+    let h=of.querySelector('input[name="사용할 곳"]');if(!h){h=document.createElement('input');h.type='hidden';h.name='사용할 곳';of.appendChild(h);}h.value=use;
+    of.querySelectorAll('input[name=use]').forEach(x=>x.disabled=true);
+    const btn=of.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='보내는 중...';
   });
+  if(new URLSearchParams(location.search).get('sent')){const m=document.getElementById('formMsg');m.hidden=false;m.className='form-msg ok';m.textContent='주문서가 접수되었습니다. 확인 후 연락드리겠습니다.';m.scrollIntoView({block:'center'});}
 }
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
