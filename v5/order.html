@@ -7,7 +7,7 @@
 <meta name="description" content="쇼핑몰 착용컷, 상세페이지, 광고·뷰티·헤어 AI 모델컷 제작. 작업기간 1~3일.">
 <link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="pg">
 
@@ -37,26 +37,64 @@
       </dl>
     </div>
     <form id="orderForm" class="form" novalidate>
+      <p class="f-sec">01 — 연락처</p>
       <div class="row2">
         <label>이름 / 브랜드명 *<input name="name" required></label>
         <label>연락처 *<input name="phone" type="tel" required placeholder="010-0000-0000"></label>
       </div>
-      <label>이메일 *<input name="email" type="email" required placeholder="name@example.com"></label>
+      <div class="row2">
+        <label>이메일 *<input name="email" type="email" required placeholder="name@example.com"></label>
+        <label>쇼핑몰 · 인스타 주소<input name="shop" placeholder="있으시면 적어주세요"></label>
+      </div>
+
+      <p class="f-sec">02 — 플랜</p>
       <div class="row2">
         <label>플랜 *
-          <select name="plan" required>
+          <select name="plan" id="planSel" required>
             <option value="">선택해주세요</option>
             <option>Basic · 1컷</option>
             <option>Detail 3 · 3컷</option>
             <option>Detail 7 · 7컷</option>
             <option>광고·뷰티·헤어 등 (상담)</option>
+            <option value="기타">기타 (직접 적기)</option>
           </select>
         </label>
-        <label>상품 종류<input name="item" placeholder="예: 니트, 원피스, 크림"></label>
+        <label>필요한 장수<input name="count" type="number" min="1" placeholder="예: 5"></label>
       </div>
-      <label>상품 사진 링크 *<input name="photos" required placeholder="구글 드라이브, 쇼핑몰 상품 링크 등"></label>
-      <label>원하는 분위기 · 배경<textarea name="mood" rows="3" placeholder="예: 밝은 실내, 카페 앞 야외, 겨울 느낌"></textarea></label>
-      <label>요청사항<textarea name="memo" rows="3"></textarea></label>
+      <label id="planEtc" hidden>원하시는 구성 *<input name="plan_etc" placeholder="예: 착용컷 5장 + 디테일컷 2장, 상세페이지 10컷"></label>
+      <div class="row2">
+        <label>상품 종류<input name="item" placeholder="예: 니트, 원피스, 크림, 향수"></label>
+        <label>받고 싶은 날짜<input name="due" type="date"></label>
+      </div>
+      <div class="f-field">
+        <span class="f-lab">사용할 곳 (여러 개 선택 가능)</span>
+        <div class="chips">
+          <label><input type="checkbox" name="use" value="상세페이지"><span>상세페이지</span></label>
+          <label><input type="checkbox" name="use" value="대표 이미지"><span>대표 이미지</span></label>
+          <label><input type="checkbox" name="use" value="인스타·SNS"><span>인스타·SNS</span></label>
+          <label><input type="checkbox" name="use" value="광고"><span>광고</span></label>
+          <label><input type="checkbox" name="use" value="기타"><span>기타</span></label>
+        </div>
+      </div>
+
+      <p class="f-sec">03 — 사진 · 파일</p>
+      <div class="f-field">
+        <span class="f-lab">상품 사진 · 참고 이미지 첨부 *</span>
+        <label class="drop" id="drop">
+          <input type="file" name="files" id="fileIn" multiple accept="image/*,.pdf,.zip">
+          <b>파일을 끌어다 놓거나 눌러서 선택해 주세요</b>
+          <span>상품 사진, 참고 사진 · 최대 10개, 파일당 20MB까지</span>
+        </label>
+        <ul class="files" id="fileList"></ul>
+      </div>
+      <label>사진 링크 (파일 대신 링크로 주셔도 됩니다)<input name="photos" placeholder="구글 드라이브, 쇼핑몰 상품 링크 등"></label>
+
+      <p class="f-sec">04 — 원하시는 사진</p>
+      <label>분위기 · 배경<textarea name="mood" rows="3" placeholder="예: 밝은 실내 흰 벽, 카페 앞 야외, 겨울 느낌"></textarea></label>
+      <label>모델 느낌<textarea name="model" rows="2" placeholder="예: 20대 초반, 긴 생머리, 자연스러운 표정"></textarea></label>
+      <label>포즈 · 구도<textarea name="pose" rows="2" placeholder="예: 전신 1장, 상반신 2장, 앞모습·뒷모습"></textarea></label>
+      <label>그 밖에 요청사항<textarea name="memo" rows="5" placeholder="강조하고 싶은 부분, 꼭 피하고 싶은 것, 참고할 쇼핑몰 등 자유롭게 적어주세요."></textarea></label>
+
       <label class="check"><input type="checkbox" name="agree" required> 주문 접수를 위한 개인정보(이름·연락처·이메일) 수집에 동의합니다.</label>
       <button type="submit" class="btn wide">주문서 보내기</button>
       <p class="form-msg" id="formMsg" hidden></p>
@@ -98,6 +136,20 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
   const f=b.dataset.f;
   document.querySelectorAll('.works .w').forEach(w=>w.hidden=!(f==='all'||w.dataset.c===f));
 });
+// order extras: 기타 plan, file attach
+const ps=document.getElementById('planSel'),pe=document.getElementById('planEtc');
+if(ps){const t=()=>{pe.hidden=ps.value!=='기타';pe.querySelector('input').required=ps.value==='기타'};ps.addEventListener('change',t);t();}
+const fi=document.getElementById('fileIn'),fl=document.getElementById('fileList'),dr=document.getElementById('drop');
+let files=[];
+function drawFiles(){fl.innerHTML='';files.forEach((f,i)=>{const li=document.createElement('li');
+ if(f.type.startsWith('image/')){const im=document.createElement('img');im.src=URL.createObjectURL(f);li.appendChild(im);}else{const b=document.createElement('i');b.textContent=f.name.split('.').pop().toUpperCase();li.appendChild(b);}
+ const n=document.createElement('span');n.textContent=f.name;li.appendChild(n);
+ const x=document.createElement('button');x.type='button';x.textContent='×';x.onclick=()=>{files.splice(i,1);drawFiles()};li.appendChild(x);fl.appendChild(li);});}
+function addFiles(list){for(const f of list){if(files.length>=10)break;if(f.size>20*1024*1024)continue;files.push(f);}drawFiles();}
+if(fi){fi.addEventListener('change',()=>{addFiles(fi.files);fi.value=''});
+ ['dragenter','dragover'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.add('on')}));
+ ['dragleave','drop'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.remove('on')}));
+ dr.addEventListener('drop',ev=>addFiles(ev.dataTransfer.files));}
 // order form (접수 연결 전: 입력 확인만)
 const of=document.getElementById('orderForm');
 if(of){
@@ -106,10 +158,10 @@ if(of){
   of.addEventListener('submit',e=>{
     e.preventDefault();
     const msg=document.getElementById('formMsg');
-    if(!of.checkValidity()){msg.hidden=false;msg.textContent='* 표시 항목과 동의 체크를 확인해주세요.';msg.className='form-msg err';return;}
+    if(!of.checkValidity()||(fi&&!files.length&&!of.photos.value.trim())){msg.hidden=false;msg.textContent='* 표시 항목, 사진(파일이나 링크), 동의 체크를 확인해주세요.';msg.className='form-msg err';return;}
     msg.hidden=false;msg.className='form-msg ok';
     msg.textContent='주문서가 접수되었습니다. 확인 후 연락드리겠습니다. (미리보기: 아직 실제 전송은 연결 전입니다)';
-    of.reset();
+    of.reset();files=[];fl&&drawFiles();pe&&(pe.hidden=true);
   });
 }
 // reveal on scroll
