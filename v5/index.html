@@ -6,9 +6,10 @@
 <title>Studio Apple — AI 모델컷</title>
 <meta name="description" content="쇼핑몰 착용컷, 상세페이지, 광고·뷰티·헤어 AI 모델컷 제작. 작업기간 1~3일.">
 <link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
-<body class="pg">
+<body class="pg home">
 
 <header class="top">
   <a href="index.html" class="brand"><img src="img/logo-word.png" alt="studio apple"></a>
@@ -23,41 +24,21 @@
 
 <main>
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-title wrap">
-    <p class="eyebrow">AI MODEL STUDIO — SEOUL</p>
-    <h1>촬영 없이 받는<br>모델컷</h1>
+<section class="hf">
+  <div class="hf-slides"><div class="hf-s on" data-cap="쇼핑몰 착용컷"><img src="img/model1-new.jpg" alt=""><img src="img/cover-right.jpg" alt=""></div><div class="hf-s" data-cap="광고·뷰티 화보"><img src="img/ad-perfume-after.jpg" alt=""><img src="img/ad-cream-after.jpg" alt=""></div><div class="hf-s" data-cap="상세페이지"><img src="img/set2-1.jpg" alt=""><img src="img/set2-6.jpg" alt=""></div><div class="hf-s" data-cap="헤어·라이프 컷"><img src="img/h-1.jpg" alt=""><img src="img/park.jpg" alt=""></div></div>
+  <div class="hf-text">
+    <p class="hf-eye">AI MODEL STUDIO — SEOUL</p>
+    <h1>촬영 없이 받는 모델컷</h1>
+    <a href="works.html" class="hf-link">작업물 보기 <span>→</span></a>
   </div>
-  <div class="stage wrap">
-    <div class="stage-card">
-      <div class="stage-set on" data-k="shop"><img src="img/model1-new.jpg" alt=""><img src="img/set2-2.jpg" alt=""><img src="img/cover-right.jpg" alt=""></div>
-      <div class="stage-set" data-k="detail"><img src="img/set2-1.jpg" alt=""><img src="img/set2-3.jpg" alt=""><img src="img/set2-6.jpg" alt=""></div>
-      <div class="stage-set" data-k="ad"><img src="img/ad-perfume-after.jpg" alt=""><img src="img/ad-hp-after.jpg" alt=""><img src="img/ad2-after.jpg" alt=""></div>
-      <div class="stage-set" data-k="beauty"><img src="img/ad1-after.jpg" alt=""><img src="img/ad-cream-after.jpg" alt=""><img src="img/park.jpg" alt=""></div>
-      <div class="stage-set" data-k="hair"><img src="img/h-1.jpg" alt=""><img src="img/h-3.jpg" alt=""><img src="img/h-4.jpg" alt=""></div>
-      <div class="pill">
-        <span>어떤 사진이 필요하세요?</span>
-        <div class="dd">
-          <button type="button" class="dd-btn"><b id="ddLabel">착용컷</b><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-          <ul class="dd-list">
-            <li data-k="shop" data-t="착용컷" data-f="쇼핑몰" class="on">착용컷</li>
-            <li data-k="detail" data-t="상세페이지" data-f="쇼핑몰">상세페이지</li>
-            <li data-k="ad" data-t="광고 화보" data-f="브랜드">광고 화보</li>
-            <li data-k="beauty" data-t="뷰티컷" data-f="화장품">뷰티컷</li>
-            <li data-k="hair" data-t="헤어컷" data-f="미용실">헤어컷</li>
-          </ul>
-        </div>
-      </div>
-      <p class="stage-cap"><b id="capT">쇼핑몰 착용컷</b><span id="capD">상품 사진으로 만든 착용컷</span></p>
-    </div>
-  </div>
-  <div class="facts wrap">
-    <div><b>1–3일</b><span>작업 기간</span></div>
-    <div><b>2개</b><span>사진마다 시안</span></div>
-    <div><b>3회</b><span>수정 가능 횟수</span></div>
-    <div><b>7,900원~</b><span>1장 기준</span></div>
-  </div>
+  <div class="hf-meta"><span id="hfCap">쇼핑몰 착용컷</span><span id="hfNum">01 / 04</span></div>
 </section>
+<div class="facts wrap hf-facts">
+  <div><b>1–3일</b><span>작업 기간</span></div>
+  <div><b>2개</b><span>사진마다 시안</span></div>
+  <div><b>3회</b><span>수정 가능 횟수</span></div>
+  <div><b>7,900원~</b><span>1장 기준</span></div>
+</div>
 
 <!-- STATEMENT -->
 <section class="statement wrap">
@@ -155,6 +136,11 @@ if(of){
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.w,.plan,.why>div,.steps li,.ba-row,.card').forEach(el=>io.observe(el));
+// hero slideshow
+const hs=[...document.querySelectorAll('.hf-s')];
+if(hs.length){let hi=0;setInterval(()=>{hs[hi].classList.remove('on');hi=(hi+1)%hs.length;hs[hi].classList.add('on');
+document.getElementById('hfCap').textContent=hs[hi].dataset.cap;document.getElementById('hfNum').textContent=String(hi+1).padStart(2,'0')+' / '+String(hs.length).padStart(2,'0');},5000);}
+addEventListener('scroll',()=>document.body.classList.toggle('past',scrollY>innerHeight*.6));
 // header shadow
 addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('scrolled',scrollY>10));
 </script>
