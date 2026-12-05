@@ -324,3 +324,9 @@ body.home .top:not(.scrolled) nav .cta{background:#fff;color:var(--ink)}
 body.home .top:not(.scrolled) .tagline{border-left-color:rgba(255,255,255,.4)}
 body.home .float{opacity:0;pointer-events:none;transition:opacity .3s}
 body.home.past .float{opacity:1;pointer-events:auto}
+/* v6.1: no upscaling — 3 photos at near-native size */
+.hf{height:min(100vh,960px)}
+.hf-slides{position:absolute;inset:0;max-width:1680px;margin:0 auto}
+.hf-s{grid-template-columns:repeat(3,1fr);gap:3px}
+.hf-s img,.hf-s.on img{transform:none;transition:none}
+@media (max-width:760px){.hf{height:74vh}.hf-s{grid-template-columns:1fr}.hf-s img:not(:first-child){display:none}}
