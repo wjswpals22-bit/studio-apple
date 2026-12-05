@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio Apple — AI Model Photography</title>
 <meta name="description" content="쇼핑몰 착용컷, 상세페이지, 광고·뷰티·헤어 AI 모델컷 제작. 작업기간 1~3일.">
-<link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -24,56 +24,39 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-title wrap">
-    <p class="eyebrow">AI MODEL STUDIO — SEOUL</p>
-    <h1>촬영 없이 받는<br>모델컷</h1>
-  </div>
-  <div class="stage wrap">
-    <div class="stage-card">
-      <div class="stage-set on" data-k="shop"><img src="img/model1-new.jpg" alt=""><img src="img/set2-2.jpg" alt=""><img src="img/cover-right.jpg" alt=""></div>
-      <div class="stage-set" data-k="detail"><img src="img/set2-1.jpg" alt=""><img src="img/set2-3.jpg" alt=""><img src="img/set2-6.jpg" alt=""></div>
-      <div class="stage-set" data-k="ad"><img src="img/ad-perfume-after.jpg" alt=""><img src="img/ad-hp-after.jpg" alt=""><img src="img/ad2-after.jpg" alt=""></div>
-      <div class="stage-set" data-k="beauty"><img src="img/ad1-after.jpg" alt=""><img src="img/ad-cream-after.jpg" alt=""><img src="img/park.jpg" alt=""></div>
-      <div class="stage-set" data-k="hair"><img src="img/h-1.jpg" alt=""><img src="img/h-3.jpg" alt=""><img src="img/h-4.jpg" alt=""></div>
-      <div class="pill">
-        <span>어떤 사진이 필요하세요?</span>
-        <div class="dd">
-          <button type="button" class="dd-btn"><b id="ddLabel">착용컷</b><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-          <ul class="dd-list">
-            <li data-k="shop" data-t="착용컷" data-f="쇼핑몰" class="on">착용컷</li>
-            <li data-k="detail" data-t="상세페이지" data-f="쇼핑몰">상세페이지</li>
-            <li data-k="ad" data-t="광고 화보" data-f="브랜드">광고 화보</li>
-            <li data-k="beauty" data-t="뷰티컷" data-f="화장품">뷰티컷</li>
-            <li data-k="hair" data-t="헤어컷" data-f="미용실">헤어컷</li>
-          </ul>
-        </div>
-      </div>
-      <p class="stage-cap"><b id="capT">쇼핑몰 착용컷</b><span id="capD">상품 사진으로 만든 착용컷</span></p>
+  <div class="hero-head wrap">
+    <div>
+      <p class="eyebrow">SEOUL — AI MODEL STUDIO</p>
+      <h1>촬영 없이 완성하는<br>쇼핑몰 모델컷.</h1>
     </div>
+    <div class="hero-side">
+      <p>상품 사진 한 장으로 착용컷, 상세페이지, 광고 화보까지. 모델 섭외와 촬영 없이 1~3일 안에 받아보실 수 있습니다.</p>
+      <div class="btns">
+        <a href="#order" class="btn">주문서 작성</a>
+        <a href="#works" class="btn ghost">작업 보기</a>
+      </div>
+    </div>
+  </div>
+  <div class="tri">
+    <figure><img src="img/model1-new.jpg" alt=""><figcaption>Shopping mall · Knit</figcaption></figure>
+    <figure><img src="img/ad-hp-after.jpg" alt=""><figcaption>Advertising · Headphone</figcaption></figure>
+    <figure><img src="img/set2-1.jpg" alt=""><figcaption>Shopping mall · Off-shoulder</figcaption></figure>
   </div>
   <div class="facts wrap">
     <div><b>1–3일</b><span>작업 기간</span></div>
-    <div><b>2개</b><span>사진마다 시안</span></div>
-    <div><b>3회</b><span>수정 가능 횟수</span></div>
-    <div><b>7,900원~</b><span>1장 기준</span></div>
+    <div><b>2개</b><span>사진 1장당 시안</span></div>
+    <div><b>3회</b><span>고른 사진 수정</span></div>
+    <div><b>9,900원~</b><span>1컷 기준</span></div>
   </div>
 </section>
 
-<!-- STATEMENT -->
-<section class="statement wrap">
-  <p>상품 사진만 보내주세요. 모델 섭외나 촬영 없이 쇼핑몰 착용컷, 광고컷을 만들어 드립니다. <span>보통 1~3일이면 받아보실 수 있습니다.</span></p>
-</section>
-
-<!-- SERVICES (cards) -->
-<section id="service" class="sec svc">
-  <div class="wrap">
-    <div class="sec-top"><div><p class="eyebrow">(01) SERVICES</p><h2>이런 사진을 만듭니다</h2></div></div>
-    <div class="cards">
-      <a href="#works" class="card"><div class="ci"><img src="img/shop3-after.jpg" alt="" loading="lazy"></div><b>쇼핑몰 착용컷</b><p>상품 사진으로 만드는 모델 착용컷</p></a>
-      <a href="#works" class="card"><div class="ci"><img src="img/set2-6.jpg" alt="" loading="lazy"></div><b>상세페이지</b><p>3컷, 7컷 상세페이지 세트</p></a>
-      <a href="#works" class="card"><div class="ci"><img src="img/ad-hp-after.jpg" alt="" loading="lazy"></div><b>광고·뷰티 화보</b><p>화장품, 향수, 전자기기 광고컷</p></a>
-      <a href="#works" class="card"><div class="ci"><img src="img/h-2.jpg" alt="" loading="lazy"></div><b>헤어 스타일컷</b><p>미용실 스타일 사진</p></a>
-    </div>
+<!-- SERVICE STRIP -->
+<section id="service" class="strip">
+  <div class="wrap strip-in">
+    <div><i>01</i><b>쇼핑몰 착용컷</b><span>상품 사진으로 모델 착용컷 제작</span></div>
+    <div><i>02</i><b>상세페이지 구성</b><span>3컷·7컷 세트 구성</span></div>
+    <div><i>03</i><b>광고·뷰티 화보</b><span>화장품·향수·전자기기</span></div>
+    <div><i>04</i><b>헤어 스타일컷</b><span>미용실 스타일 사진</span></div>
   </div>
 </section>
 
@@ -82,9 +65,9 @@
   <div class="wrap">
     <div class="sec-top">
       <div>
-        <p class="eyebrow">(02) SELECTED WORKS</p>
-        <h2>작업물</h2>
-        
+        <p class="eyebrow">SELECTED WORKS</p>
+        <h2>Selected Works</h2>
+        <p class="lead">상품이 가장 잘 보이는 한 장.</p>
       </div>
       <div class="filters">
         <button class="on" data-f="all">ALL</button>
@@ -112,7 +95,7 @@
 <section class="sec tight">
   <div class="wrap">
     <div class="sec-top">
-      <div><p class="eyebrow">(03) ARCHIVE</p><h2>전체 보기</h2></div>
+      <div><p class="eyebrow">ARCHIVE</p><h2>Archive</h2></div>
       <p class="count">24 IMAGES</p>
     </div>
     <div class="archive">
@@ -128,7 +111,7 @@
 <section class="sec alt">
   <div class="wrap">
     <div class="sec-top">
-      <div><p class="eyebrow">(04) BEFORE / AFTER</p><h2>상품 사진이 이렇게 바뀝니다</h2></div>
+      <div><p class="eyebrow">BEFORE / AFTER</p><h2>상품 사진에서 모델컷까지.</h2></div>
     </div>
     <div class="ba">
       <div class="ba-row">
@@ -146,11 +129,11 @@
 <!-- WHY -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-top"><div><p class="eyebrow">(05) WHY STUDIO APPLE</p><h2>맡기시면 이렇게 진행됩니다</h2></div></div>
+    <div class="sec-top"><div><p class="eyebrow">WHY STUDIO APPLE</p><h2>스튜디오 애플을 고르는 이유.</h2></div></div>
     <div class="why">
-      <div><i>01 — SPEED</i><b>1~3일이면 받아보실 수 있습니다</b><p>촬영 일정을 잡을 필요가 없어서 상품 사진만 있으면 바로 시작합니다.</p></div>
-      <div><i>02 — CHOICE</i><b>사진마다 시안 2개</b><p>두 가지 버전을 보내드리고, 마음에 드는 쪽으로 진행합니다.</p></div>
-      <div><i>03 — DETAIL</i><b>수정 3회까지 가능합니다</b><p>핏, 색감, 표정, 배경 원하시는 대로 수정 가능합니다.</p></div>
+      <div><i>01 — SPEED</i><b>촬영 일정 없이 1~3일.</b><p>모델 섭외, 스튜디오 대관, 촬영 일정 없이 상품 사진만으로 바로 시작합니다.</p></div>
+      <div><i>02 — CHOICE</i><b>한 장당 시안 2개.</b><p>사진마다 시안 2개를 드리고, 마음에 드는 쪽으로 진행합니다.</p></div>
+      <div><i>03 — DETAIL</i><b>고른 사진은 수정 3회.</b><p>핏, 색감, 표정, 배경까지 원하는 방향으로 맞춰 드립니다.</p></div>
     </div>
   </div>
 </section>
@@ -159,31 +142,31 @@
 <section id="price" class="sec alt">
   <div class="wrap">
     <div class="sec-top">
-      <div><p class="eyebrow">(06) PRICING</p><h2>가격</h2><p class="lead">광고·뷰티·헤어 사진은 문의 주시면 견적 드립니다.</p></div>
+      <div><p class="eyebrow">PRICING</p><h2>Pricing</h2><p class="lead">기본 요금입니다. 광고·뷰티·헤어 등은 상담 후 안내드립니다.</p></div>
     </div>
     <div class="plans">
       <div class="plan">
         <p class="pl">PLAN — 01</p>
         <h3>Basic</h3>
-        <p class="pv">7,900<small>원</small></p>
-        <p class="pd">모델컷 1장</p>
-        <ul><li>시안 2개</li><li>수정 3회</li><li>고화질 원본</li><li>1~3일 소요</li></ul>
+        <p class="pv">9,900<small>원</small></p>
+        <p class="pd">모델컷 1컷</p>
+        <ul><li>시안 2개 중 선택</li><li>고른 사진 수정 3회</li><li>고화질 원본 전달</li><li>작업기간 1~3일</li></ul>
         <a href="#order" class="btn ghost" data-plan="Basic · 1컷">주문하기</a>
       </div>
       <div class="plan rec">
         <p class="pl">PLAN — 02 <em>RECOMMENDED</em></p>
         <h3>Detail 3</h3>
-        <p class="pv">20,000<small>원</small></p>
-        <p class="pd">상세페이지 3장</p>
-        <ul><li>장마다 시안 2개</li><li>수정 3회</li><li>상세페이지용 구도</li><li>1~3일 소요</li></ul>
+        <p class="pv">25,000<small>원</small></p>
+        <p class="pd">상세페이지 구성 3컷</p>
+        <ul><li>컷별 시안 2개 중 선택</li><li>고른 사진 수정 3회</li><li>상세페이지용 구도 구성</li><li>작업기간 1~3일</li></ul>
         <a href="#order" class="btn light" data-plan="Detail 3 · 3컷">주문하기</a>
       </div>
       <div class="plan">
         <p class="pl">PLAN — 03</p>
         <h3>Detail 7</h3>
-        <p class="pv">39,000<small>원</small></p>
-        <p class="pd">상세페이지 7장</p>
-        <ul><li>장마다 시안 2개</li><li>수정 3회</li><li>상세페이지용 구도</li><li>1~3일 소요</li></ul>
+        <p class="pv">49,000<small>원</small></p>
+        <p class="pd">상세페이지 구성 7컷</p>
+        <ul><li>컷별 시안 2개 중 선택</li><li>고른 사진 수정 3회</li><li>상세페이지용 구도 구성</li><li>작업기간 1~3일</li></ul>
         <a href="#order" class="btn ghost" data-plan="Detail 7 · 7컷">주문하기</a>
       </div>
     </div>
@@ -193,12 +176,12 @@
 <!-- PROCESS -->
 <section id="process" class="sec">
   <div class="wrap">
-    <div class="sec-top"><div><p class="eyebrow">(07) PROCESS</p><h2>진행 순서</h2></div></div>
+    <div class="sec-top"><div><p class="eyebrow">PROCESS</p><h2>주문부터 전달까지, 4단계.</h2></div></div>
     <ol class="steps">
-      <li><i>i — ORDER</i><b>주문서 작성</b><p>상품 사진과 원하시는 분위기를 적어 보내주세요.</p><span>아래 주문서</span></li>
-      <li><i>ii — DRAFT</i><b>시안 확인</b><p>사진마다 시안 2개를 보내드립니다.</p><span>사진당 2개</span></li>
-      <li><i>iii — REVISE</i><b>수정</b><p>고르신 시안을 원하시는 대로 다듬어 드립니다.</p><span>최대 3회</span></li>
-      <li><i>iv — DELIVERY</i><b>최종 전달</b><p>고화질 원본 파일로 보내드립니다.</p><span>1~3일</span></li>
+      <li><i>i — ORDER</i><b>주문서 작성</b><p>상품 사진과 원하는 분위기를 주문서로 보내주세요.</p><span>주문서 · 이 페이지 하단</span></li>
+      <li><i>ii — DRAFT</i><b>시안 전달</b><p>사진 1장당 시안 2개를 드립니다.</p><span>시안 · 사진당 2개</span></li>
+      <li><i>iii — REVISE</i><b>수정</b><p>고른 시안을 원하는 방향으로 다듬습니다.</p><span>수정 · 3회</span></li>
+      <li><i>iv — DELIVERY</i><b>최종 전달</b><p>고화질 원본 파일로 전달드립니다.</p><span>기간 · 1~3일</span></li>
     </ol>
   </div>
 </section>
@@ -207,13 +190,13 @@
 <section id="order" class="sec order">
   <div class="wrap order-in">
     <div class="order-side">
-      <p class="eyebrow">(08) ORDER</p>
-      <h2>주문하기</h2>
-      <p class="lead">확인하고 바로 연락드리겠습니다.</p>
+      <p class="eyebrow">ORDER</p>
+      <h2>주문서</h2>
+      <p class="lead">작성해주신 내용을 확인한 뒤 연락드립니다.</p>
       <dl>
-        <dt>꼭 필요한 것</dt><dd>상품 사진, 필요한 장수</dd>
-        <dt>있으면 좋은 것</dt><dd>참고 이미지, 쇼핑몰 링크, 원하시는 배경</dd>
-        <dt>결제</dt><dd>온라인 결제는 준비 중입니다. 결제 방법은 연락드릴 때 안내드립니다.</dd>
+        <dt>필수</dt><dd>상품 사진, 원하는 컷 수</dd>
+        <dt>있으면 좋은 것</dt><dd>참고 이미지, 쇼핑몰 링크, 원하는 배경·분위기</dd>
+        <dt>결제</dt><dd>온라인 결제는 준비 중입니다.</dd>
       </dl>
     </div>
     <form id="orderForm" class="form" novalidate>
@@ -259,16 +242,6 @@
 <a href="#order" class="float">주문하기 →</a>
 
 <script>
-// hero selector
-const dd=document.querySelector('.dd'),caps={shop:['쇼핑몰 착용컷','상품 사진으로 만든 착용컷'],detail:['상세페이지','3컷·7컷 상세페이지 세트'],ad:['광고 화보','향수·전자기기 광고컷'],beauty:['뷰티컷','화장품 제품 화보'],hair:['헤어 스타일컷','미용실 스타일 사진']};
-dd.querySelector('.dd-btn').onclick=e=>{e.stopPropagation();dd.classList.toggle('open')};
-document.addEventListener('click',()=>dd.classList.remove('open'));
-function pick(li){dd.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));
-  document.getElementById('ddLabel').textContent=li.dataset.t;
-  document.querySelectorAll('.stage-set').forEach(s=>s.classList.toggle('on',s.dataset.k===li.dataset.k));
-  const c=caps[li.dataset.k];document.getElementById('capT').textContent=c[0];document.getElementById('capD').textContent=c[1];dd.classList.remove('open');}
-dd.querySelectorAll('li').forEach(li=>li.onclick=()=>{pick(li);auto&&clearInterval(auto);auto=null});
-let auto=setInterval(()=>{const ls=[...dd.querySelectorAll('li')],i=ls.findIndex(x=>x.classList.contains('on'));pick(ls[(i+1)%ls.length])},4000);
 // filters
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
@@ -290,7 +263,7 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
 });
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.w,.plan,.why>div,.steps li,.ba-row,.card').forEach(el=>io.observe(el));
+document.querySelectorAll('.w,.plan,.why>div,.steps li,.ba-row').forEach(el=>io.observe(el));
 // header shadow
 addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('scrolled',scrollY>10));
 </script>

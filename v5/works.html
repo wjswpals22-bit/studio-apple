@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업물 — Studio Apple</title>
+<meta name="description" content="쇼핑몰 착용컷, 상세페이지, 광고·뷰티·헤어 AI 모델컷 제작. 작업기간 1~3일.">
+<link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="pg">
+
+<header class="top">
+  <a href="index.html" class="brand"><img src="img/logo-word.png" alt="studio apple"></a>
+  <span class="tagline">AI Model Photography — Seoul</span>
+  <nav>
+    <a href="works.html" class="cur"><i>01</i>작업물</a>
+    <a href="price.html"><i>02</i>가격</a>
+    <a href="process.html"><i>03</i>진행 순서</a>
+    <a href="order.html" class="cta">주문하기</a>
+  </nav>
+</header>
+
+<main>
+<!-- SELECTED WORKS -->
+<section data-first id="works" class="sec">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <p class="eyebrow">(01) SELECTED WORKS</p>
+        <h2>작업물</h2>
+        
+      </div>
+      <div class="filters">
+        <button class="on" data-f="all">ALL</button>
+        <button data-f="shop">SHOPPING MALL</button>
+        <button data-f="ad">ADVERTISING</button>
+        <button data-f="beauty">BEAUTY</button>
+        <button data-f="hair">HAIR</button>
+      </div>
+    </div>
+
+    <div class="works">
+      <article class="w big" data-c="shop"><img src="img/set2-2.jpg" loading="lazy" alt=""><div class="cap"><div><b>오프숄더 니트 · 레이어드 스커트</b><span>SHOPPING MALL · DETAIL 7</span></div><i>01</i></div></article>
+      <article class="w off" data-c="ad"><img src="img/ad-perfume-after.jpg" loading="lazy" alt=""><div class="cap"><div><b>홀리데이 향수</b><span>ADVERTISING · SEASON</span></div><i>02</i></div></article>
+      <article class="w" data-c="beauty"><img src="img/ad1-after.jpg" loading="lazy" alt=""><div class="cap"><div><b>수분 크림</b><span>BEAUTY · PRODUCT</span></div><i>03</i></div></article>
+      <article class="w big off" data-c="shop"><img src="img/cover-right.jpg" loading="lazy" alt=""><div class="cap"><div><b>버건디 앙고라 니트</b><span>SHOPPING MALL · DETAIL 3</span></div><i>04</i></div></article>
+      <article class="w big" data-c="hair"><img src="img/h-3.jpg" loading="lazy" alt=""><div class="cap"><div><b>롱 레이어드 컷</b><span>HAIR · SALON</span></div><i>05</i></div></article>
+      <article class="w off" data-c="beauty"><img src="img/ad-cream-after.jpg" loading="lazy" alt=""><div class="cap"><div><b>보브 · 크림</b><span>BEAUTY · PRODUCT</span></div><i>06</i></div></article>
+      <article class="w" data-c="shop"><img src="img/set4.jpg" loading="lazy" alt=""><div class="cap"><div><b>앙고라 가디건 세트</b><span>SHOPPING MALL · OUTDOOR</span></div><i>07</i></div></article>
+      <article class="w big off" data-c="ad"><img src="img/ad2-after.jpg" loading="lazy" alt=""><div class="cap"><div><b>시그니처 향수</b><span>ADVERTISING · STUDIO</span></div><i>08</i></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-top">
+      <div><p class="eyebrow">(01) ARCHIVE</p><h2>전체 보기</h2></div>
+      <p class="count">22 IMAGES</p>
+    </div>
+    <div class="archive">
+      <img src="img/set2-1.jpg" loading="lazy" alt=""><img src="img/h-1.jpg" loading="lazy" alt=""><img src="img/ad-hp-after.jpg" loading="lazy" alt=""><img src="img/set5.jpg" loading="lazy" alt=""><img src="img/h-2.jpg" loading="lazy" alt=""><img src="img/park.jpg" loading="lazy" alt="">
+      <img src="img/set2-3.jpg" loading="lazy" alt=""><img src="img/shop3-after.jpg" loading="lazy" alt=""><img src="img/ad1-after.jpg" loading="lazy" alt=""><img src="img/h-4.jpg" loading="lazy" alt=""><img src="img/set2-6.jpg" loading="lazy" alt=""><img src="img/ad-cream-after.jpg" loading="lazy" alt="">
+      <img src="img/model1-new.jpg" loading="lazy" alt=""><img src="img/shop1-after.jpg" loading="lazy" alt=""><img src="img/ad2-after.jpg" loading="lazy" alt=""><img src="img/set4.jpg" loading="lazy" alt=""><img src="img/h-3.jpg" loading="lazy" alt="">
+      <img src="img/shop2-after.jpg" loading="lazy" alt=""><img src="img/ad-perfume-after.jpg" loading="lazy" alt=""><img src="img/h-2.jpg" loading="lazy" alt=""><img src="img/cover-right.jpg" loading="lazy" alt=""><img src="img/set2-2.jpg" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="img/logo-word.png" alt="studio apple">
+    <div class="foot-links">
+      <a href="order.html">주문하기</a>
+      <a href="#" data-todo="kmong">크몽</a>
+      <a href="#" data-todo="mail">메일</a>
+    </div>
+  </div>
+  <p class="wrap legal">© 2026 Studio Apple. All images on this site are AI-generated.</p>
+</footer>
+
+<a href="order.html" class="float">주문하기 →</a>
+
+<script>
+// hero selector
+const dd=document.querySelector('.dd'),caps={shop:['쇼핑몰 착용컷','상품 사진으로 만든 착용컷'],detail:['상세페이지','3컷·7컷 상세페이지 세트'],ad:['광고 화보','향수·전자기기 광고컷'],beauty:['뷰티컷','화장품 제품 화보'],hair:['헤어 스타일컷','미용실 스타일 사진']};
+if(dd){
+dd.querySelector('.dd-btn').onclick=e=>{e.stopPropagation();dd.classList.toggle('open')};
+document.addEventListener('click',()=>dd.classList.remove('open'));
+function pick(li){dd.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));
+  document.getElementById('ddLabel').textContent=li.dataset.t;
+  document.querySelectorAll('.stage-set').forEach(s=>s.classList.toggle('on',s.dataset.k===li.dataset.k));
+  const c=caps[li.dataset.k];document.getElementById('capT').textContent=c[0];document.getElementById('capD').textContent=c[1];dd.classList.remove('open');}
+var auto=setInterval(()=>{const ls=[...dd.querySelectorAll('li')],i=ls.findIndex(x=>x.classList.contains('on'));pick(ls[(i+1)%ls.length])},4000);
+dd.querySelectorAll('li').forEach(li=>li.onclick=()=>{pick(li);auto&&clearInterval(auto);auto=null});
+}
+// filters
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.works .w').forEach(w=>w.hidden=!(f==='all'||w.dataset.c===f));
+});
+// order form (접수 연결 전: 입력 확인만)
+const of=document.getElementById('orderForm');
+if(of){
+  const p=new URLSearchParams(location.search).get('plan'),sel=of.querySelector('select[name=plan]');
+  if(p&&sel&&[...sel.options].some(o=>o.value===p))sel.value=p;
+  of.addEventListener('submit',e=>{
+    e.preventDefault();
+    const msg=document.getElementById('formMsg');
+    if(!of.checkValidity()){msg.hidden=false;msg.textContent='* 표시 항목과 동의 체크를 확인해주세요.';msg.className='form-msg err';return;}
+    msg.hidden=false;msg.className='form-msg ok';
+    msg.textContent='주문서가 접수되었습니다. 확인 후 연락드리겠습니다. (미리보기: 아직 실제 전송은 연결 전입니다)';
+    of.reset();
+  });
+}
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.w,.plan,.why>div,.steps li,.ba-row,.card').forEach(el=>io.observe(el));
+// header shadow
+addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('scrolled',scrollY>10));
+</script>
+</body>
+</html>

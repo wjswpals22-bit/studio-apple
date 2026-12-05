@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진행 순서 — Studio Apple</title>
+<meta name="description" content="쇼핑몰 착용컷, 상세페이지, 광고·뷰티·헤어 AI 모델컷 제작. 작업기간 1~3일.">
+<link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="pg">
+
+<header class="top">
+  <a href="index.html" class="brand"><img src="img/logo-word.png" alt="studio apple"></a>
+  <span class="tagline">AI Model Photography — Seoul</span>
+  <nav>
+    <a href="works.html"><i>01</i>작업물</a>
+    <a href="price.html"><i>02</i>가격</a>
+    <a href="process.html" class="cur"><i>03</i>진행 순서</a>
+    <a href="order.html" class="cta">주문하기</a>
+  </nav>
+</header>
+
+<main>
+<!-- PROCESS -->
+<section data-first id="process" class="sec">
+  <div class="wrap">
+    <div class="sec-top"><div><p class="eyebrow">(03) PROCESS</p><h2>진행 순서</h2></div></div>
+    <ol class="steps">
+      <li><i>i — ORDER</i><b>주문서 작성</b><p>상품 사진과 원하시는 분위기를 적어 보내주세요.</p><span>아래 주문서</span></li>
+      <li><i>ii — DRAFT</i><b>시안 확인</b><p>사진마다 시안 2개를 보내드립니다.</p><span>사진당 2개</span></li>
+      <li><i>iii — REVISE</i><b>수정</b><p>고르신 시안을 원하시는 대로 다듬어 드립니다.</p><span>최대 3회</span></li>
+      <li><i>iv — DELIVERY</i><b>최종 전달</b><p>고화질 원본 파일로 보내드립니다.</p><span>1~3일</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec cta-band">
+  <div class="wrap cta-in">
+    <h2>상품 사진만 있으면 바로 시작할 수 있습니다.</h2>
+    <div class="btns"><a href="order.html" class="btn">주문하기</a><a href="price.html" class="btn ghost">가격 보기</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="img/logo-word.png" alt="studio apple">
+    <div class="foot-links">
+      <a href="order.html">주문하기</a>
+      <a href="#" data-todo="kmong">크몽</a>
+      <a href="#" data-todo="mail">메일</a>
+    </div>
+  </div>
+  <p class="wrap legal">© 2026 Studio Apple. All images on this site are AI-generated.</p>
+</footer>
+
+<a href="order.html" class="float">주문하기 →</a>
+
+<script>
+// hero selector
+const dd=document.querySelector('.dd'),caps={shop:['쇼핑몰 착용컷','상품 사진으로 만든 착용컷'],detail:['상세페이지','3컷·7컷 상세페이지 세트'],ad:['광고 화보','향수·전자기기 광고컷'],beauty:['뷰티컷','화장품 제품 화보'],hair:['헤어 스타일컷','미용실 스타일 사진']};
+if(dd){
+dd.querySelector('.dd-btn').onclick=e=>{e.stopPropagation();dd.classList.toggle('open')};
+document.addEventListener('click',()=>dd.classList.remove('open'));
+function pick(li){dd.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));
+  document.getElementById('ddLabel').textContent=li.dataset.t;
+  document.querySelectorAll('.stage-set').forEach(s=>s.classList.toggle('on',s.dataset.k===li.dataset.k));
+  const c=caps[li.dataset.k];document.getElementById('capT').textContent=c[0];document.getElementById('capD').textContent=c[1];dd.classList.remove('open');}
+var auto=setInterval(()=>{const ls=[...dd.querySelectorAll('li')],i=ls.findIndex(x=>x.classList.contains('on'));pick(ls[(i+1)%ls.length])},4000);
+dd.querySelectorAll('li').forEach(li=>li.onclick=()=>{pick(li);auto&&clearInterval(auto);auto=null});
+}
+// filters
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.works .w').forEach(w=>w.hidden=!(f==='all'||w.dataset.c===f));
+});
+// order form (접수 연결 전: 입력 확인만)
+const of=document.getElementById('orderForm');
+if(of){
+  const p=new URLSearchParams(location.search).get('plan'),sel=of.querySelector('select[name=plan]');
+  if(p&&sel&&[...sel.options].some(o=>o.value===p))sel.value=p;
+  of.addEventListener('submit',e=>{
+    e.preventDefault();
+    const msg=document.getElementById('formMsg');
+    if(!of.checkValidity()){msg.hidden=false;msg.textContent='* 표시 항목과 동의 체크를 확인해주세요.';msg.className='form-msg err';return;}
+    msg.hidden=false;msg.className='form-msg ok';
+    msg.textContent='주문서가 접수되었습니다. 확인 후 연락드리겠습니다. (미리보기: 아직 실제 전송은 연결 전입니다)';
+    of.reset();
+  });
+}
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.w,.plan,.why>div,.steps li,.ba-row,.card').forEach(el=>io.observe(el));
+// header shadow
+addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('scrolled',scrollY>10));
+</script>
+</body>
+</html>
